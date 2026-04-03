@@ -1,0 +1,428 @@
+/* ----------------- RESET ----------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ----------------- STYLE GLOBAL ----------------- */
+body {
+    font-family: "Poppins", sans-serif;
+    color: #333;
+    line-height: 1.6;
+
+    padding-top: 60px; 
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fond violet + motifs sur le même calque */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    /* couleur + motif ENSEMBLE */
+    background:
+        rgb(230, 214, 245) url('../Images/motifs.jpg') repeat;
+
+    background-size: 160px;
+    opacity: 0.12;  
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Conteneur principal */
+.marge {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ----------------- NAVBAR ----------------- */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+
+    /* AJOUT */
+    position: fixed;  /* rend la navbar fixe */
+    top: 0;           /* toujours en haut */
+    left: 0;
+    width: 100%;      /* prend toute la largeur */
+    z-index: 999;     /* au-dessus du contenu */
+}
+
+nav p {
+    font-weight: bold;
+    font-size: 20px;
+    color: rgb(0, 0, 0);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #444;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: rgb(218, 180, 219);
+}
+
+/* ----------------- HEADER / SECTION BIENVENUE ----------------- */
+header {
+    position: relative;
+    text-align: center;
+    color: white;
+    height: 500px;
+    background: url("../Images/fondheader.jpg") center/cover no-repeat;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    overflow: hidden;
+    margin-bottom: 60px; /* espace entre header et section suivante */
+}
+
+header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.2));
+    z-index: 1;
+}
+
+header * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Bouton Découvrir */
+.btn-start {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 26px;
+    background: rgb(87, 37, 87);
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-start:hover {
+    background: rgb(218, 180, 212);
+    transform: scale(1.05);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+/* ----------------- ESPACEMENT ENTRE LES SECTIONS ----------------- */
+section {
+    margin-bottom: 80px; /* espace vertical entre les sections */
+    padding-top: 40px;   /* espace au-dessus du contenu */
+}
+
+/* ----------------- SECTION CV ----------------- */
+#sectionCV {
+    text-align: center;
+}
+
+.btn-cv {
+    display: inline-block;
+    padding: 12px 25px;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+    margin: 15px auto;
+}
+
+.btn-cv:hover {
+    background-color: rgb(219, 149, 210);
+    transform: scale(1.06);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ----------------- SECTION QUI JE SUIS ----------------- */
+.allignementpimgs1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.allignementpimgs1 p {
+    flex: 1;
+    min-width: 200px;
+}
+
+.imagephoto {
+    width: 50%;      /* image plus grande */
+    max-width: 400px; 
+    border-radius: 10px;
+    border: 10px solid whitesmoke;
+    rotate: 5deg;
+    box-shadow: 0 4px 6px rgba(44, 20, 20, 0.63);
+}
+
+/* ----------------- CARTES PROJETS ----------------- */
+.cartes {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cartes article {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    flex: 1 1 250px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 10px;
+    border: 10px solid whitesmoke;
+    box-shadow: 0 4px 6px rgba(44, 20, 20, 0.63);
+}
+
+.cartes article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.cartes img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* ----------------- SECTION STAGE ----------------- */
+/* ----------------- SECTION STAGE (NOUVEAU STYLE) ----------------- */
+.section-stage {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    margin: 60px auto;
+    max-width: 1100px;
+    border: 10px solid whitesmoke;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.section-stage h2 {
+    margin-bottom: 30px;
+}
+
+.stage-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.imagestage {
+    width: 180px;
+    height: auto;
+    border-radius: 12px;
+    border: 5px solid rgb(218, 180, 212);
+    background: white;
+    padding: 5px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.stageTexte {
+    flex: 1;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.stageTexte h3 {
+    color: rgb(87, 37, 87);
+    margin-bottom: 15px;
+    font-size: 22px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .section-stage {
+        padding: 25px;
+    }
+
+    .stage-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stageTexte {
+        text-align: center;
+    }
+
+    .imagestage {
+        width: 150px;
+    }
+}
+
+
+/* ----------------- FOOTER ----------------- */
+footer {
+    background: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media screen and (max-width: 768px) {
+    header {
+        height: 350px;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .btn-start {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+
+    .imagephoto {
+        width: 80%;
+        max-width: none;
+        margin-top: 15px;
+    }
+
+    .allignementpimgs1 {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    header {
+        height: 300px;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .btn-start {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+}
+
+/* ----------------- TITRES DE SECTIONS ----------------- */
+section h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgb(0, 0, 0);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+/* Ligne décorative sous le titre */
+section h2::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, rgb(218, 180, 212), rgb(87, 37, 87));
+    display: block;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+/* Effet léger d'ombre portée pour le texte */
+section h2 {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    section h2 {
+        font-size: 28px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    section h2 {
+        font-size: 24px;
+    }
+}
+
+/* ----------------- SECTION PHOTOS ----------------- */
+#sectionPhotos {
+    text-align: center;
+}
+
+.photos-exemples {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 10px solid whitesmoke;
+    box-shadow: 0 4px 6px rgba(44, 20, 20, 0.63);
+}
+
+.photo-card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    max-width: 300px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.photo-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.photo-card p {
+    font-weight: bold;
+    color: rgb(87, 37, 87);
+    font-size: 16px;
+}
+
+/* Hover effect */
+.photo-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .photos-exemples {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .photo-card {
+        max-width: 80%;
+    }
+}
